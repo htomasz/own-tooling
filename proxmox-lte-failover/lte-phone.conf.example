@@ -1,0 +1,25 @@
+# /etc/lte-phone.conf — konfiguracja lte-phone.sh
+# Skopiuj do /etc/lte-phone.conf i dostosuj. Każdą wartość można też
+# nadpisać zmienną środowiskową przy wywołaniu (np. VMID=105 lte-phone.sh).
+
+# ID VM z OPNsense. Puste = autodetekcja po nazwie VM (VM_NAME_REGEX).
+VMID=""
+
+# Regex (bez rozróżniania wielkości liter) do autodetekcji VM routera.
+VM_NAME_REGEX="opnsense|pfsense"
+
+# Bridge dla LTE. Musi być wolną nazwą albo istniejącym bridge'em bez
+# fizycznych portów (skrypt sam podpina do niego interfejs telefonu).
+BR="vmbr9"
+
+# Model karty sieciowej dodawanej do VM (virtio -> vtnetX w OPNsense).
+NIC_MODEL="virtio"
+
+# Ile sekund czekać, aż host zobaczy interfejs telefonu.
+WAIT_SECS=20
+
+# 1 = dopisz bridge do /etc/network/interfaces (trwały – VM wstanie po
+#     restarcie hosta). 0 = bridge tylko w runtime (ip link add).
+#     Uwaga: przy 0 i restarcie hosta VM z kartą na nieistniejącym
+#     bridge'u nie wystartuje!
+MANAGE_IFACES=1
